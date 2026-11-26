@@ -349,7 +349,8 @@ final class AdapterState extends StateMachine {
                     if (DBG) Log.d(TAG,"CURRENT_STATE=PENDING, MESSAGE = DISABLE_TIMEOUT, isTurningOn=" + isTurningOn + ", isTurningOff=" + isTurningOff);
                     errorLog("Error disabling Bluetooth");
                     mPendingCommandState.setTurningOff(false);
-                    adapterService.ssrcleanupNative();
+                    // lte26007: 联芯 JNI(4.4.2) 无 ssrcleanupNative
+                    // adapterService.ssrcleanupNative();
                     transitionTo(mOffState);
                     notifyAdapterStateChange(BluetoothAdapter.STATE_OFF);
                     errorLog("Killing the process to force a restart as part cleanup");

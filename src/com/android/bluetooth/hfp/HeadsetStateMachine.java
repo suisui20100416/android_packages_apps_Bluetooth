@@ -281,7 +281,11 @@ final class HeadsetStateMachine extends StateMachine {
         } else {
             if (DBG) Log.d(TAG, "BRSF_AG_CODEC_NEGOTIATION is disabled");
         }
-        initializeFeaturesNative(mLocalBrsf);
+        /* lte26007: 联芯 libbluetooth_jni.so 是 4.4.2 的 JNI，没有
+         * initializeFeaturesNative（4.4.3+ 新增）；调用会
+         * UnsatisfiedLinkError 导致 BT 进程崩。BRSF 特性位仅在旧 JNI
+         * 不支持的部分降级（如 codec negotiation）。 */
+        // initializeFeaturesNative(mLocalBrsf);
         addState(mDisconnected);
         addState(mPending);
         addState(mConnected);
@@ -865,7 +869,9 @@ final class HeadsetStateMachine extends StateMachine {
                     }
                     break;
                 case HeadsetHalConstants.CONNECTION_STATE_SLC_CONNECTED:
-                    mRemoteBrsf = getRemoteFeaturesNative();
+                    // lte26007: 联芯 JNI(4.4.2) 无 getRemoteFeaturesNative
+                    // mRemoteBrsf = getRemoteFeaturesNative();
+                    mRemoteBrsf = 0;
                     Log.e(TAG, "Remote Brsf: " + mRemoteBrsf);
                     processSlcConnected();
                     break;

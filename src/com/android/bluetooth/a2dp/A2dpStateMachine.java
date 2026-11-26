@@ -623,7 +623,8 @@ final class A2dpStateMachine extends StateMachine {
                         // in case PEER DEVICE is A2DP SRC we need to manager audio focus
                         int status = mAudioManager.abandonAudioFocus(mAudioFocusListener);
                         log("Status loss returned " + status);
-                        informAudioFocusStateNative(AUDIO_FOCUS_LOSS);
+                        // lte26007: 联芯 JNI(4.4.2) 无 informAudioFocusStateNative
+                        // informAudioFocusStateNative(AUDIO_FOCUS_LOSS);
                     }
 
                     break;
@@ -641,10 +642,11 @@ final class A2dpStateMachine extends StateMachine {
                     int status =  mAudioManager.requestAudioFocus(mAudioFocusListener,
                                AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN);
                     loge("Status gain returned " + status);
-                    if (status == AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
-                        informAudioFocusStateNative(AUDIO_FOCUS_GAIN);
-                    else
-                        informAudioFocusStateNative(AUDIO_FOCUS_LOSS);
+                    if (status == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+                        // lte26007: 联芯 JNI(4.4.2) 无 informAudioFocusStateNative
+                    } else {
+                        // lte26007: 联芯 JNI(4.4.2) 无 informAudioFocusStateNative
+                    }
                }
             }
         }

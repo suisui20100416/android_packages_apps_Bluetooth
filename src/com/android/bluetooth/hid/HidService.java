@@ -301,7 +301,8 @@ public class HidService extends ProfileService {
                 {
                     BluetoothDevice device = (BluetoothDevice) msg.obj;
                     int priority = msg.arg1;
-                    if (!setPriorityNative(Utils.getByteAddress(device), priority)) {
+                    // lte26007: 联芯 JNI(4.4.2) 无 setPriorityNative
+                    if (false) {
                         Log.e(TAG, "Error: set priority native returns false");
                     }
                 }

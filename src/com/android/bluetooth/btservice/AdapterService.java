@@ -1586,6 +1586,12 @@ public class AdapterService extends Service {
     /*package*/ native void ssrcleanupNative();
     /*package*/ native boolean enableNative();
     /*package*/ native boolean disableNative();
+    /* lte26007: 联芯 libbluetooth_jni.so 的 RegisterNatives 表里注册了
+     * 这两个方法（FM/radio 切换）。CM 的 AdapterService 缺失会导致整张
+     * 表注册失败（RegisterNatives failed）-> BT 进程 abort。声明出来让
+     * 注册通过；CM 的流程不会调用它们。 */
+    /*package*/ native boolean enableRadioNative();
+    /*package*/ native boolean disableRadioNative();
     /*package*/ native boolean setAdapterPropertyNative(int type, byte[] val);
     /*package*/ native boolean getAdapterPropertiesNative();
     /*package*/ native boolean getAdapterPropertyNative(int type);

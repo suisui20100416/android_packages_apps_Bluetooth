@@ -16,14 +16,17 @@
     <bool name="profile_supported_a2dp">true</bool>
     <bool name="profile_supported_hdp">true</bool>
     <bool name="profile_supported_hs_hfp">true</bool>
-    <bool name="profile_supported_hfpclient">true</bool>
+    <!-- lte26007: 联芯 JNI 无 HFP Client native -->
+    <bool name="profile_supported_hfpclient">false</bool>
     <bool name="profile_supported_hid">true</bool>
     <bool name="profile_supported_opp">true</bool>
     <bool name="profile_supported_pan">true</bool>
     <bool name="profile_supported_pbap">true</bool>
     <bool name="profile_supported_gatt">true</bool>
-    <bool name="profile_supported_hidd">true</bool>
+    <!-- lte26007: 联芯 libbluetooth_jni(4.4.2) 无 HID Dev native -->
+    <bool name="profile_supported_hidd">false</bool>
     <bool name="pbap_include_photos_in_vcard">false</bool>
     <bool name="pbap_use_profile_for_owner_vcard">true</bool>
-    <bool name="profile_supported_map">true</bool>
+    <!-- lte26007: 联芯 JNI 的 MAP native 为 4.4.2 旧版，CM 4.4.4 调用新方法会 UnsatisfiedLinkError -->
+    <bool name="profile_supported_map">false</bool>
 </resources>

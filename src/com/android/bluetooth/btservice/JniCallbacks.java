@@ -63,6 +63,14 @@ final class JniCallbacks {
         mRemoteDevices.pinRequestCallback(address, name, cod, secure);
     }
 
+    /* lte26007: 联芯 libbluetooth_jni.so 的 classInitNative 通过
+     * GetMethodID 查找 pinRequestCallback([B[BI)V（address, pin, len）。
+     * CM 的 4 参版本签名不匹配，JNI 抛 NoSuchMethodError 导致 BT 进程
+     * 起不来。联芯 JNI 直接把 PIN 码交给 Java 层；这里留空实现，
+     * SSP 配对不受影响（只影响旧式 PIN 码配对弹窗）。 */
+    void pinRequestCallback(byte[] address, byte[] pin, int len) {
+    }
+
     void bondStateChangeCallback(int status, byte[] address, int newState) {
         mBondStateMachine.bondStateChangeCallback(status, address, newState);
     }

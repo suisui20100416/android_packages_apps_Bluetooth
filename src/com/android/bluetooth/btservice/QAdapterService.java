@@ -101,7 +101,10 @@ public class QAdapterService extends Service {
     static final String BLUETOOTH_PERM = android.Manifest.permission.BLUETOOTH;
 
     static {
-        classInitNative();
+        /* lte26007: 联芯 libbluetooth_jni.so 是 4.4.2，没有
+         * QAdapterService 的 native（Qualcomm BLE 扩展）。
+         * 该类仅被框架静态引用，不参与实际流程，跳过注册即可。 */
+        // classInitNative();
     }
 
     private static AdapterService mAdapterService;
@@ -166,8 +169,10 @@ public class QAdapterService extends Service {
         mAdapterProperties=new QAdapterProperties(this);
         mJniCallbacks=new QJniCallbacks(mAdapterProperties, this);
 
-        initNative();
-        mNativeAvailable=true;
+        /* lte26007: 联芯 JNI(4.4.2) 无 QAdapterService 的 native；
+         * 该类是 Qualcomm BLE 扩展服务，本机不使用。 */
+        // initNative();
+        mNativeAvailable=false;
     }
 
     @Override
